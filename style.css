@@ -123,8 +123,8 @@ body {
 
 /* Cuando la clase 'expanded' está activa */
 .privacy-text.expanded {
-    max-height: 1000px; /* Expande para mostrar todo el contenido */
-    overflow-y: auto; /* Permite scroll solo cuando está expandido */
+    max-height: 1000px; 
+    overflow-y: auto; 
 }
 
 
