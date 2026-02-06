@@ -1,0 +1,335 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e3f2fd, #f9f9f9);
+    color: #333;
+}
+
+.header {
+    text-align: center;
+    padding: 3rem 1rem;
+    background-color: #0d47a1;
+    color: white;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;      
+    justify-content: center;  
+    gap: 2.5rem;                
+      
+}
+
+.logo {
+    width: 80px;      
+    height: auto;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    padding: 3rem;
+}
+
+.card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card h2 {
+    color: #0d47a1;
+    margin-bottom: 1rem;
+}
+
+.card p {
+    margin-bottom: 1.5rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.7rem 1.5rem;
+    border-radius: 25px;
+    background-color: #1976d2;
+    color: white;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background-color: #0d47a1;
+}
+
+.info {
+    background-color: white;
+    margin: 2rem 3rem;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.info h2 {
+    margin-bottom: 1rem;
+    color: #0d47a1;
+}
+
+.info ul {
+    list-style: none;
+}
+
+.info ul li {
+    padding: 0.5rem 0;
+}
+
+.footer {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: #0d47a1;
+    color: white;
+    margin-top: 2rem;
+}
+.footer p {
+    margin: 0;
+}
+
+/* Formulario y aviso de privacidad */
+
+/* AVISO DE PRIVACIDAD */
+
+.privacy-text {
+    max-height: 120px; /* Altura inicial pequeña - solo muestra parte del aviso */
+    overflow: hidden; /* NO permite scroll al inicio */
+    transition: max-height 0.5s ease-out;
+    position: relative;
+    padding-right: 0.5rem;
+}
+
+/* Cuando la clase 'expanded' está activa */
+.privacy-text.expanded {
+    max-height: 1000px; /* Expande para mostrar todo el contenido */
+    overflow-y: auto; /* Permite scroll solo cuando está expandido */
+}
+
+
+.form-container {
+    max-width: 720px;
+    margin: 4rem auto;
+    padding: 3rem;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* TÍTULO */
+.form-container h1 {
+    text-align: center;
+    color: #0d47a1;
+    margin-bottom: 2.5rem;
+    font-weight: 600;
+}
+
+/* FORM */
+.form-container form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 2rem;
+}
+
+/* CAMPOS COMPLETOS */
+.form-container .full {
+    grid-column: 1 / -1;
+}
+
+/* LABELS */
+.form-container label {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 0.3rem;
+    display: block;
+}
+
+/* INPUTS Y SELECT */
+.form-container input,
+.form-container select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+/* FOCUS ELEGANTE */
+.form-container input:focus,
+.form-container select:focus {
+    outline: none;
+    border-color: #1976d2;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.15);
+}
+
+/* BOTÓN */
+.form-container button {
+    grid-column: 1 / -1;
+    margin-top: 2rem;
+    padding: 0.8rem;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(135deg, #1976d2, #0d47a1);
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-enviar {
+    grid-column: 1 / -1;
+    margin-top: 2rem;
+    padding: 0.8rem;
+    border-radius: 30px;
+    text-align: center;
+    text-decoration: none;
+    background: linear-gradient(135deg, #1976d2, #0d47a1);
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-enviar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(13, 71, 161, 0.3);
+}
+
+/* HOVER BOTÓN */
+.form-container button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(13, 71, 161, 0.3);
+}
+
+/* Fondo oscuro */
+.privacy {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+/* Caja del aviso */
+.privacy-box {
+    background: white;
+    padding: 1.75rem;
+    border-radius: 15px;
+    max-width: 760px;
+    width: 92%;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-height: 75vh; /* limita la altura total de la tarjeta */
+    overflow: hidden;
+
+    /* animación */
+    animation: aparecer 0.5s ease forwards;
+}
+
+.privacy-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    align-items: center;
+    padding-top: 0.25rem;
+}
+
+/* Scrollbar estilizado para navegadores WebKit */
+.privacy-text::-webkit-scrollbar {
+    width: 10px;
+}
+.privacy-text::-webkit-scrollbar-track {
+    background: transparent;
+}
+.privacy-text::-webkit-scrollbar-thumb {
+    background: linear-gradient(#1976d2, #0d47a1);
+    border-radius: 8px;
+}
+
+/* Tipografía y espaciado dentro del aviso */
+.privacy-box h2 {
+    color: #0d47a1;
+    margin: 0;
+    font-size: 1.25rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+.privacy-text p {
+    margin: 0 0 0.75rem 0;
+}
+
+.privacy-text ul {
+    margin: 0 0 0.75rem 1rem;
+}
+
+.link-btn {
+    background: transparent;
+    border: none;
+    color: #1976d2;
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.4rem 0.6rem;
+    border-radius: 8px;
+}
+
+.link-btn:hover {
+    background: rgba(25,118,210,0.06);
+}
+
+/* Animación de entrada (tipo card) */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Animación de salida */
+.privacy.cerrar .privacy-box {
+    animation: desaparecer 0.4s ease forwards;
+}
+
+@keyframes desaparecer {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+}
