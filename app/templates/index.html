@@ -4,18 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Licencia de conducir</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
       <header class="header">
     <div class="header-content">
-        <img src="images/350px-coat_of_arms_of_chihuahua.svg.png" alt="Logo Licencias" class="logo">
+        <img src="{{url_for('static', filename='img/escudo_rojo.png')}}" alt="Logo Licencias" class="logo">
         <div>
             <h1>Licencias de Conducir</h1>
             <p>Trámites rápidos y seguros</p>
         </div>
-        <a href="loggin.html" class="header-login-btn">Cerrar Sesión</a>
+        <a href="{{url_for('main.logout')}}" class="header-login-btn">Cerrar Sesión</a>
     </div>
 </header>
 
@@ -23,20 +23,20 @@
         <section class="card">
             <h2>Licencia Nueva</h2>
             <p>Solicita tu licencia por primera vez de manera sencilla.</p>
-            <a href="form.html" class="btn">Iniciar trámite</a>
+            <a href="{{url_for('main.tramite')}}" class="btn">Iniciar trámite</a>
         </section>
 
         <section class="card">
             <h2>Renovación</h2>
             <p>Renueva tu licencia antes de que expire.</p>
-            <a href="form.html" class="btn">Renovación</a>
+            <a href="{{url_for('main.tramite')}}" class="btn">Renovación</a>
           
         </section>
 
         <section class="card">
             <h2>Reposición</h2>
             <p>Reposición por robo, pérdida o daño.</p>
-            <a href="form.html" class="btn">Solicitar</a>
+            <a href="{{url_for('main.tramite')}}" class="btn">Solicitar</a>
         </section>
     </main>
 

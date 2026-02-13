@@ -27,51 +27,79 @@ function cerrarAviso() {
     document.getElementById("privacy").style.display = "none";
 }
 
+document.addEventListener('DOMContentLoaded', function () {
+    const registerForm = document.getElementById('registerForm');
+
+    if (!registerForm) return;
+
+    registerForm.addEventListener('submit', function (e) {
+        const curp = document.querySelector('input[name="curp"]').value.trim();
+        const email = document.querySelector('input[name="email"]').value.trim();
+        const password = document.querySelector('input[name="password"]').value.trim();
+        const confirmPassword = document.querySelector('input[name="confirm_password"]').value.trim();
+
+        if (!curp || !email || !password || !confirmPassword) {
+            e.preventDefault();
+            alert('Todos los campos son obligatorios');
+            return;
+        }
+
+        if (!isValidEmail(email)) {
+            e.preventDefault();
+            alert('Correo electrónico inválido');
+            return;
+        }
+
+        if (!isValidPassword(password)) {
+            e.preventDefault();
+            alert('La contraseña debe tener al menos 8 caracteres, mayúsculas, minúsculas y un número');
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            e.preventDefault();
+            alert('Las contraseñas no coinciden');
+            return;
+        }
+    });
+});
+
 /* FUNCIONALIDAD DE LOGIN */
 
 document.addEventListener('DOMContentLoaded', function() {
     const loginForm = document.getElementById('loginForm');
     
     if (loginForm) {
-        loginForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const email = document.getElementById('email').value.trim();
-            const password = document.getElementById('password').value.trim();
-            const remember = document.getElementById('remember').checked;
-            
-            // Validación básica
-            if (!email || !password) {
-                alert('Por favor completa todos los campos');
-                return;
-            }
-            
-            if (!isValidEmail(email)) {
-                alert('Por favor ingresa un correo electrónico válido');
-                return;
-            }
-            
-            if (password.length < 6) {
-                alert('La contraseña debe tener al menos 6 caracteres');
-                return;
-            }
-            
-            // Guardar preferencia de recordar
-            if (remember) {
-                localStorage.setItem('rememberedEmail', email);
-            } else {
-                localStorage.removeItem('rememberedEmail');
-            }
-            
-            // Aquí iría la lógica de autenticación real
-            console.log('Login iniciado con:', {email, password, remember});
-            // Redirigir a la página principal después de 1 segundo
-            setTimeout(function() {
-                window.location.href = 'index.html';
-            }, 1000);
-        });
-        
-        // Cargar email recordado si existe
+loginForm.addEventListener('submit', function(e) {
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const remember = document.getElementById('remember').checked;
+
+    if (!email || !password) {
+        e.preventDefault();
+        alert('Por favor completa todos los campos');
+        return;
+    }
+
+    if (!isValidEmail(email)) {
+        e.preventDefault();
+        alert('Por favor ingresa un correo electrónico válido');
+        return;
+    }
+
+    if (!isValidPassword(password)) {
+        e.preventDefault();
+        alert('La contraseña debe tener al menos 8 caracteres, incluir mayúsculas, minúsculas y un número');
+        return;
+    }
+
+    // Recordar correo (UX)
+    if (remember) {
+        localStorage.setItem('rememberedEmail', email);
+    } else {
+        localStorage.removeItem('rememberedEmail');
+    }
+});
         const rememberedEmail = localStorage.getItem('rememberedEmail');
         if (rememberedEmail) {
             document.getElementById('email').value = rememberedEmail;
@@ -85,6 +113,12 @@ function isValidEmail(email) {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
 }
+
+function isValidPassword(password) {
+    const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+    return regex.test(password);
+}
+
 
 /* FUNCIONALIDAD DE MODAL DE POLÍTICAS */
 

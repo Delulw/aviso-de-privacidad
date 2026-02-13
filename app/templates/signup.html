@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de tramite</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+</head>
+<body>
+    <!-- FORMULARIO -->
+<main class="form-container">
+    <h1>Registro de Usuario</h1>
+
+    <form method="POST" id="registerForm">
+        <div>
+            <label>CURP</label>
+            <input type="text" name="curp" placeholder="CURP" required maxlength="18">
+        </div>
+
+        <div>
+            <label>Correo electrónico</label>
+            <input type="email" name="email" placeholder="correo@ejemplo.com" required>
+        </div>
+
+        <div>
+            <label>Contraseña</label>
+            <input type="password" name="password" required>
+        </div>
+
+        <div>
+            <label>Confirmar contraseña</label>
+            <input type="password" name="confirm_password" required>
+        </div>
+
+        <button type="submit" class="btn-enviar">Registrarse</button>
+    </form>
+</main>
+    <script src="{{url_for('static', filename='js/script.js')}}"></script>
+</body>
+</html>

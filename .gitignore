@@ -1,0 +1,35 @@
+# ===== Entorno virtual =====
+venv/
+.venv/
+env/
+
+# ===== Archivos Python =====
+__pycache__/
+*.py[cod]
+
+# ===== Variables de entorno =====
+.env
+
+# ===== Base de datos local =====
+*.db
+*.sqlite3
+
+# ===== Archivos de Flask =====
+instance/
+.flaskenv
+
+# ===== Logs =====
+*.log
+
+# ===== Archivos del sistema =====
+.DS_Store
+Thumbs.db
+
+# ===== Archivos de editor / IDE =====
+.vscode/
+.idea/
+
+Lib
+Scripts
+pyvenv.cfg
+

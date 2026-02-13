@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formulario de tramite</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
 </head>
 <body>
     <!-- AVISO DE PRIVACIDAD -->
@@ -193,39 +193,39 @@
    <main id="formulario" class="form-container">
     <h1>Formulario de Trámite</h1>
 
-    <form>
-        <div>
-            <label>Nombre</label>
-            <input type="text" placeholder="Nombre(s)">
-        </div>
+<form method="POST">
+    <div>
+        <label>CURP</label>
+        <input type="text" value="{{ curp }}" disabled>
+    </div>
 
-        <div>
-            <label>Apellido</label>
-            <input type="text" placeholder="Apellidos">
-        </div>
+    <div>
+        <label>Correo electrónico</label>
+        <input type="email" value="{{ email }}" disabled>
+    </div>
 
-        <div>
-            <label>CURP</label>
-            <input type="text" placeholder="CURP">
-        </div>
+    <div>
+        <label>Tipo de trámite</label>
+        <select name="tipo_tramite" required>
+            <option value="licencia_nueva">Licencia nueva</option>
+            <option value="renovacion">Renovación</option>
+            <option value="reposicion">Reposición</option>
+        </select>
+    </div>
 
-        <div>
-            <label>Tipo de trámite</label>
-            <select>
-                <option>Licencia Nueva</option>
-                <option>Renovación</option>
-                <option>Reposición</option>
-            </select>
-        </div>
+    <div>
+        <label>Discapacidad</label>
+        <select name="discapacidad">
+            <option value="ninguna" selected>Ninguna</option>
+            <option value="motora">Motora</option>
+            <option value="visual">Visual</option>
+            <option value="auditiva">Auditiva</option>
+        </select>
+    </div>
 
-        <div class="full">
-            <label>Correo electrónico</label>
-            <input type="email" placeholder="correo@ejemplo.com">
-        </div>
-
-        <a href="index.html" class="btn-enviar">Enviar</a>
-    </form>
+    <button type="submit" class="btn-enviar">Enviar trámite</button>
+</form>
 </main>
-    <script src="script.js"></script>
+    <script src="{{url_for('static', filename='js/script.js')}}"></script>
 </body>
 </html>
